@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SportZone - Loja Esportiva</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #fdfdfd;
+  }
+
+  header {
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    height: 60px;
+    border-bottom: 3px solid #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .logo {
+    font-weight: 900;
+    font-size: 24px;
+    color: #ffffff;
+    letter-spacing: 2px;
+  }
+
+  nav {
+    display: flex;
+    gap: 25px;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+  }
+
+  nav a:hover, nav a.active {
+    color: #ffffff;
+  }
+
+  .search-fav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .search-fav input[type="search"], .search-fav .search-bar {
+    background-color: #111;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    color: #ffffff;
+    width: 180px;
+    transition: background-color 0.3s;
+  }
+
+  .search-fav input[type="search"]:focus {
+    outline: none;
+    background-color: #222;
+    color: #d3d6e5;
+  }
+
+  .fav-btn {
+    position: relative;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+  }
+
+  .fav-btn svg {
+    fill: #ffffff;
+    width: 28px;
+    height: 28px;
+  }
+
+  .fav-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .banner {
+    position: relative;
+    height: 450px;
+    background-image: url('img/img3.png.png');
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding-left: 60px;
+    color: #ffffff;
+  }
+
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 0;
+  }
+
+  .banner-content {
+    position: relative;
+    max-width: 600px;
+    z-index: 1;
+  }
+
+  .banner-content h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 15px;
+  }
+
+  .banner-content p {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    margin-bottom: 30px;
+  }
+
+  .btn-primary, .btn-secondary {
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 12px 22px;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-primary {
+    background-color: #000000;
+    color: #ffffff;
+    margin-right: 20px;
+  }
+  .btn-primary:hover {
+    background-color: #000000;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #ffffff;
+    text-decoration: underline;
+    padding: 12px 0;
+  }
+  .btn-secondary:hover {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .products-section {
+    max-width: 1200px;
+    margin: 40px auto 60px auto;
+    padding: 0 20px;
+  }
+
+  .products-section h2 {
+    color: hsl(0, 0%, 0%);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: 900;
+    text-align: center;
+  }
+
+.catalog-title {
+    display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: #ffffff; 
+}
+
+
+.catalog-title::before,
+.catalog-title::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 180px;
+    height: 2px;
+    background-color: #000000;
+}
+
+.catalog-title::before {
+    right: 100%;
+    margin-right: 15px;
+}
+
+.catalog-title::after {
+    left: 100%;
+    margin-left: 15px;
+}
+
+#products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.product-card {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding: 10px !important;
+}
+
+
+.product-card img {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.product-card img:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+}
+
+.product-card h3 {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #070707;
+}
+
+.product-card p {
+    margin: 4px 0 10px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #000000;
+}
+
+
+.product-card button {
+    background: #090909;
+    color: #ffffff;
+    border: none;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: #000000;
+
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    width: 100%;
+    padding: 20px 0;
+}
+
+
+.product-card {
+    width: 100%;
+}
+
+}
+
+
+  @media (max-width: 768px) {
+    nav {
+      display: none;
+    }
+
+    .banner {
+      height: 300px;
+      padding-left: 20px;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .banner-content {
+      max-width: 90%;
+    }
+
+    .banner-content h1 {
+      font-size: 2rem;
+    }
+
+    .search-fav input[type="search"] {
+      width: 120px;
+    }
+  }
+
+.brands-carousel {
+  width: 100%;
+  margin: 60px 0 0 0;
+  overflow: hidden;
+  padding: 20px 0;
+  background-color: #ffffff;
+}
+
+  
+
+  .carousel-track {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    animation: scrollBrands 20s linear infinite;
+  }
+
+  @keyframes scrollBrands {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .brand-logo-wrapper {
+    flex: 0 0 auto;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 8px rgba(84,112,228,0.4);
+    transition: 0.3s ease;
+  }
+
+  .brand-logo-wrapper:hover {
+    box-shadow: 0 0 12px #5470e4;
+    transform: scale(1.1);
+  }
+
+  .brand-logo-wrapper img {
+    max-width: 60%;
+    max-height: 60%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  <img src="img/img.png.png" alt="SportZone Logo" class="logo-img">
+</div>
+ <nav>
+    <a href="inicio" class="active">Início</a>
+    <a href="tenis.html">Tênis</a>
+    <a href="acessorios.html">Acessórios</a>
+    <a href="contato.html">Contatos</a>
+</nav>
+
+  <div class="search-fav">
+   <input type="text" id="searchBar" class="search-bar" placeholder="Buscar..." />
+
+   <button class="fav-btn" id="favBtn" aria-label="Favoritos">
+     <svg viewBox="0 0 24 24">
+       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 
+                2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09 
+                C13.09 3.81 14.76 3 16.5 3 
+                19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 
+                11.54L12 21.35z"/>
+     </svg>
+   </button>
+</div>
+
+</header>
+
+<section class="banner" role="banner" aria-label="Imagem de quadra de basquete com bola">
+  <div class="banner-content">
+    <h1>Performance. Força. Ritmo.</h1>
+    <p>Equipamentos e roupas de alto rendimento para atletas que buscam superar limites.</p>
+  </div>
+</section>
+
+
+<section class="products-section" id="catalogo">
+ <h2 class="catalog-title">NOSSO CATÁLOGO</h2>
+  <div class="products-grid" id="products-grid">
+  </div>
+</section>
+
+
+<section class="ad-banner" aria-label="Anúncio Black Friday">
+  <div class="ad-content">
+    <h2> BLACK FRIDAY SPORTZONE </h2>
+    <p>Aproveite descontos de até <strong>70%</strong> em produtos esportivos selecionados!</p> 
+  </div>
+</section>
+
+<style>
+.ad-banner {
+    background: url('img/img5.png.png') center/cover no-repeat;
+    border: 2px solid #fcfcfc;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 0 25px rgb(255, 255, 255);
+    position: relative;
+    overflow: hidden;
+}
+
+  .ad-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(84,112,228,0.15), transparent);
+    animation: shine 3s infinite linear;
+  }
+
+  @keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .ad-banner h2 {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ad-banner p {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-ad {
+    background-color: #000000;
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-ad:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #404040;
+  }
+
+  @media (max-width: 768px) {
+    .ad-banner {
+      margin: 40px 15px;
+      padding: 30px 20px;
+    }
+
+    .ad-banner h2 {
+      font-size: 1.6rem;
+    }
+  }
+
+.footer-sz {
+    background: #000;
+    padding: 50px 20px;
+    width: 100%;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    margin-top: 60px;
+}
+
+.footer-sz-container {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 40px;
+}
+
+.footer-sz-col h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.footer-sz-col p,
+.footer-sz-col a {
+    font-size: 0.95rem;
+    margin: 6px 0;
+    text-decoration: none;
+    color: #dcdcdc;
+    display: block;
+}
+
+.footer-sz-col a:hover {
+    color: #fff;
+}
+
+
+.footer-sz-pay img {
+    width: 70px;
+    height: auto;
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px;
+    margin: 5px 6px 0 0;
+}
+
+.footer-sz-ssl {
+    width: 90px;
+    margin-top: 12px;
+}
+
+.footer-sz-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-sz-social img {
+    width: 42px;
+    height: 42px;
+    padding: 6px;
+    border-radius: 50%;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.footer-sz-social img:hover {
+    transform: scale(1.1);
+}
+
+.footer-sz-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #b9b9b9;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid #222;
+}
+
+
+.footer-sz img {
+    max-width: 100%;
+    width: auto;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 90px; 
+}
+
+.logo-img {
+  height: 100px;      
+  width: auto;      
+  object-fit: contain;
+  display: block;
+}
+
+</style>
+
+<div class="brands-carousel" aria-label="Carrossel de marcas esportivas">
+  <div class="carousel-track">
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Logo Adidas" /></div>
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Logo Nike" /></div>
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Logo Adidas" /></div>
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Logo Nike" /></div>
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Logo Adidas" /></div>
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Logo Nike" /></div>
+
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Logo Adidas" /></div>
+    <div class="brand-logo-wrapper"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Logo Nike" /></div></div></div>
+
+<section style="margin:60px auto; max-width:900px; text-align:center; padding:20px; background:#000; color:#fff; border-radius:12px; box-shadow:0 0 18px rgba(0,0,0,0.4);">
+  <h2 style="font-size:1.8rem; font-weight:800; margin-bottom:10px;">📍 Nossa Loja Física</h2>
+  <p style="font-size:1.1rem; opacity:0.9;">Avenida Marcelino Pires, 3260 — Centro<br>Dourados, Mato Grosso do Sul — Brasil</p>
+
+  <div style="margin-top:20px; border-radius:12px; overflow:hidden; box-shadow:0 0 12px rgba(255,255,255,0.25);">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.7107272330707!2d-54.80514432501643!3d-22.228065714870214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9489d93efdead42d%3A0x772316bed112fb0a!2sAv.%20Marcelino%20Pires%2C%203260%20-%20Centro%2C%20Dourados%20-%20MS%2C%2079840-000!5e0!3m2!1spt-BR!2sbr!4v1732213679999!5m2!1spt-BR!2sbr"
+      width="100%" height="350" style="border:0;" allowfullscreen loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<script>
+
+  const products = [
+    {
+      name: 'Bola Campo Penalty',
+      description: 'Alta qualidade, resistente e durável.',
+      price: '89,90',
+      img: 'img/bola.png.png'
+    },
+    {
+      name: 'Tênis Olympikus Corre Supra',
+      description: 'Conforto e performance.',
+      price: '299,90',
+      img: 'img/tenis.webp.webp'
+    },
+    {
+      name: 'Raquete de Tênis Pure Aereo',
+      description: 'Leve e potente para jogos intensos.',
+      price: '199,90',
+      img: 'img/raquete.jpg.jpg'
+    },
+    {
+      name: 'Camisa Esportiva Academia',
+      description: 'Oficial do seu time favorito.',
+      price: '149,90',
+      img: 'img/camisa.jpg.jpg'
+    },
+    {
+      name: 'Luva Goleiro Poker Champion 8 Extended Weverton',
+      description: 'Proteção máxima para defesas incríveis.',
+      price: '79,90',
+      img: 'img/luva.webp.webp'
+    },
+    {
+      name: 'Shorts de Corrida Addidas',
+      description: 'Leves e respiráveis para longas distâncias.',
+      price: '59,90',
+      img: 'img/short.webp.webp'
+    },
+     {
+      name: 'Bola Penalty Volei 6.0 Pro X',
+      description: 'Leve, resistente e perfeita para partidas cheias de energia.',
+      price: '59,90',
+      img: 'img/volei.webp.webp'
+    },
+     {
+      name: 'Caneleira muay thai',
+      description: 'Proteção total e conforto superior para chutes mais firmes e seguros.',
+      price: '59,90',
+      img: 'img/muaythay.webp.webp'
+    },
+  ];
+
+
+  const CART_KEY = 'sportzone_fav_v1';
+  const productsGrid = document.getElementById('products-grid');
+  const favCount = document.getElementById('fav-count');
+  const searchBar = document.getElementById('searchBar');
+
+  let fav = loadFavoritos();
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    displayProducts();
+    updateFavoritosCount();
+  });
+
+  function loadFavoritos() {
+    try {
+      const raw = localStorage.getItem(CART_KEY);
+      if (!raw) return [];
+      return JSON.parse(raw);
+    } catch (err) {
+      console.error('Erro ao carregar favoritos:', err);
+      return [];
+    }
+  }
+
+  function saveFavoritos() {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(fav));
+    } catch (err) {
+      console.error('Erro ao salvar favoritos:', err);
+    }
+  }
+
+  function updateFavoritosCount() {
+    favCount.textContent = fav.length;
+  }
+
+  function addToFavoritos(productIndex) {
+    const prod = products[productIndex];
+    fav.push(prod);
+    saveFavoritos();
+    updateFavoritosCount();
+    showToast(`"${prod.name}" adicionado ao favoritos`);
+  }
+
+
+  function displayProducts(filter = '') {
+    const q = String(filter || '').trim().toLowerCase();
+    productsGrid.innerHTML = '';
+
+    products.forEach((p, index) => {
+      const text = (p.name + ' ' + p.description + ' ' + p.price).toLowerCase();
+      if (q && !text.includes(q)) return; 
+      const card = document.createElement('div');
+      card.classList.add('product-card');
+      card.innerHTML = `
+        <img src="${p.img}" alt="${escapeHtml(p.name)}" />
+        <h3>${escapeHtml(p.name)}</h3>
+        <p class="description">${escapeHtml(p.description)}</p>
+        <p class="price">R$ ${escapeHtml(p.price)}</p>
+      <button class="add-to-fav" data-index="${index}">Adicionar aos Favoritos</button>
+      `;
+      productsGrid.appendChild(card);
+    });
+  }
+
+
+  productsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.add-to-fav');
+    if (!btn) return;
+    const index = Number(btn.getAttribute('data-index'));
+    if (Number.isFinite(index)) addToFavoritos(index);
+  });
+
+
+  searchBar.addEventListener('input', (e) => {
+    displayProducts(e.target.value);
+  });
+
+  function showToast(text) {
+    let toast = document.getElementById('sz-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'sz-toast';
+      toast.style.position = 'fixed';
+      toast.style.right = '20px';
+      toast.style.bottom = '20px';
+      toast.style.padding = '10px 14px';
+      toast.style.background = 'rgba(0,0,0,0.85)';
+      toast.style.color = '#fff';
+      toast.style.borderRadius = '8px';
+      toast.style.boxShadow = '0 6px 18px rgba(0,0,0,0.3)';
+      toast.style.zIndex = 9999;
+      toast.style.fontWeight = '600';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = text;
+    toast.style.opacity = '1';
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(() => {
+      toast.style.transition = 'opacity 400ms';
+      toast.style.opacity = '0';
+    }, 1600);
+  }
+
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+function removeFromFavoritos(index){
+  fav.splice(index,1);
+  saveFavoritos();
+  updateFavoritosCount();
+  renderFavoritosPopup();
+}
+
+
+function getFavoritosTotal(){
+  return fav.reduce((acc,p)=> acc + parseFloat(p.price.replace(',','.')), 0).toFixed(2).replace('.',',');
+}
+
+
+function renderFavoritosPopup(){
+  const area = document.getElementById('favItems');
+  area.innerHTML = '';
+
+  if(fav.length === 0){
+    area.innerHTML = '<p style="opacity:0.7;">Seu favoritos está vazio.</p>';
+  }
+
+  fav.forEach((p, i)=>{
+    const div = document.createElement('div');
+    div.style.marginBottom = '15px';
+    div.innerHTML = `
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="${p.img}" style="width:60px; height:60px; object-fit:contain; background:#fff; padding:5px; border-radius:8px;"/>
+        <div style="flex:1;">
+          <strong>${escapeHtml(p.name)}</strong><br>
+          <span>R$ ${escapeHtml(p.price)}</span>
+        </div>
+        <button onclick="removeFromFavoritos(${i})" style="background:#ff4444; border:none; color:#fff; padding:6px 10px; border-radius:6px; cursor:pointer;">X</button>
+      </div>`;
+    area.appendChild(div);
+  });
+
+  document.getElementById('favTotal').textContent = getFavoritosTotal();
+}
+
+
+const favBtn = document.querySelector('.fav-btn');
+favBtn.addEventListener('click', ()=>{
+  renderFavoritosPopup();
+  document.getElementById('favPopup').style.display = 'block';
+});
+
+function closeFavoritos(){
+  document.getElementById('favPopup').style.display = 'none';
+}
+
+
+</script>
+
+<script>
+
+(function(){
+  const container = document.querySelector('.brands-carousel');
+  const track = document.querySelector('.carousel-track');
+  if (!container || !track) return;
+
+
+  const initialHTML = track.innerHTML;
+
+  function buildLoop() {
+
+    track.innerHTML = initialHTML;
+
+ 
+    const targetWidth = container.offsetWidth * 2;
+    let totalWidth = track.scrollWidth;
+
+ 
+    const originals = Array.from(track.children);
+    let i = 0;
+    while (totalWidth < targetWidth && i < 200) {
+      const clone = originals[i % originals.length].cloneNode(true);
+      track.appendChild(clone);
+      totalWidth = track.scrollWidth;
+      i++;
+    }
+
+    
+    const basePixelsPerSecond = 100; 
+    const durationSec = Math.max(12, Math.round(totalWidth / basePixelsPerSecond));
+    track.style.animationDuration = durationSec + 's';
+  }
+
+
+  window.addEventListener('load', buildLoop);
+
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(buildLoop, 220);
+  });
+})();
+</script>
+
+<footer class="footer-sz">
+  <div class="footer-sz-container">
+
+    <div class="footer-sz-col">
+      <h3>Atendimento</h3>
+      <p> Horário de Atendimento</p>
+      <p>Seg à Sex — 08:00 às 20:00</p>
+      <p>Sáb — 08:00 às 16:00</p>
+      <p> WhatsApp: (67) 9989-3456</p>
+      <p>✉ sportzone@gmail.com</p>
+    </div>
+
+    <div class="footer-sz-col">
+      <h3>Ajuda</h3>
+    <a href="sobre.html" style="color:#fff; text-decoration:none;">Sobre Nós</a>
+      <a href="#">Políticas de Privacidade</a>
+      <a href="#">Políticas de Trocas</a>
+      <a href="#">Entrega e Prazos</a>
+
+      <h3 style="margin-top:18px;">Meus Pedidos</h3>
+      <a href="#">Acompanhe seus pedidos</a>
+      <a href="#">Editar cadastro</a>
+    </div>
+  </div>
+
+  <div class="footer-sz-bottom">
+    © 2025 SPORTZONE — Todos os direitos reservados.
+  </div>
+</footer>
+
+<div id="favPopup" style="display:none; position: fixed; top:0; right:0; width:360px; height:100%; background:#000; color:#fff; box-shadow:-4px 0 12px rgba(0,0,0,0.4); z-index:99999; padding:20px; overflow-y:auto;">
+<h2 style="margin-bottom:15px;">Seus Favoritos</h2>
+  <div id="favItems"></div>
+  <hr style="margin:15px 0; border-color:#444;"/>
+  <p style="font-size:18px; font-weight:bold;">Total: R$ <span id="favTotal">0,00</span></p>
+  <button onclick="closeFavoritos()" style="margin-top:20px; width:100%; padding:12px; background:#fff; color:#000; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">Fechar</button>
+</div>
+
+
+
+</body>
+</html>

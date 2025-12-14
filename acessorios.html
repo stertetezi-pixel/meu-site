@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Acessórios - SportZone</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#fff; color:#000; }
+
+
+header {
+  background:#000; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.logo img { height:79px; }
+
+nav a {
+  color:#fff; margin-left:18px;
+  text-decoration:none; font-weight:600;
+}
+
+.search-fav {
+  display:flex; align-items:center; gap:12px;
+}
+
+.search-bar {
+  background:#111; color:#fff;
+  border:none; padding:6px 12px; border-radius:6px;
+}
+
+.fav-btn { background:none; border:none; cursor:pointer; }
+
+.fav-badge {
+  background:#fff; color:#000;
+  padding:2px 6px; border-radius:50%;
+  font-size:12px; font-weight:bold;
+}
+
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  gap:25px; padding:30px;
+}
+
+.product-card {
+  position:relative; text-align:center;
+  padding:12px; border-radius:12px;
+  border:1px solid #eee;
+}
+
+.product-card img {
+  width:100%; height:220px; object-fit:contain;
+}
+
+button {
+  background:#000; color:#fff;
+  border:none; padding:10px 16px;
+  border-radius:10px; margin-top:10px; cursor:pointer;
+}
+
+#favPopup {
+  display:none;
+  position:fixed; top:0; right:0;
+  width:350px; height:100%;
+  background:#000; color:#fff;
+  padding:20px; z-index:9999; overflow-y:auto;
+}
+
+
+.section-title {
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin: 40px 0 20px;
+  position: relative;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 120px;
+  height: 3px;
+  background: #000;
+}
+
+.section-title::before {
+  left: 0;
+  transform: translateX(40%);
+}
+
+.section-title::after {
+  right: 0;
+  transform: translateX(-40%);
+}
+
+.footer-sz {
+    background: #000;
+    padding: 50px 20px;
+    width: 100%;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    margin-top: 60px;
+}
+
+.footer-sz-container {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 40px;
+}
+
+.footer-sz-col h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.footer-sz-col p,
+.footer-sz-col a {
+    font-size: 0.95rem;
+    margin: 6px 0;
+    text-decoration: none;
+    color: #dcdcdc;
+    display: block;
+}
+
+.footer-sz-col a:hover {
+    color: #fff;
+}
+
+
+.footer-sz-pay img {
+    width: 70px;
+    height: auto;
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px;
+    margin: 5px 6px 0 0;
+}
+
+.footer-sz-ssl {
+    width: 90px;
+    margin-top: 12px;
+}
+
+.footer-sz-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-sz-social img {
+    width: 42px;
+    height: 42px;
+    padding: 6px;
+    border-radius: 50%;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.footer-sz-social img:hover {
+    transform: scale(1.1);
+}
+
+.footer-sz-bottom {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #b9b9b9;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid #222;
+}
+
+
+.footer-sz img {
+    max-width: 100%;
+    width: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="img/img.png.png">
+  </div>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="tenis.html">Tênis</a>
+    <a href="acessorios.html" class="active">Acessórios</a>
+    <a href="contato.html">Contatos</a>
+  </nav>
+
+  <div class="search-fav">
+    <input type="text" id="searchBar" class="search-bar" placeholder="Buscar...">
+
+    <button class="fav-btn" id="favBtn">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="#ffffff">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 
+        2 12.28 2 8.5C2 5.42 4.42 3 7.5 3
+        c1.74 0 3.41 0.81 4.5 2.09
+        C13.09 3.81 14.76 3 16.5 3
+        C19.58 3 22 5.42 22 8.5
+        c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+
+  </div>
+</header>
+
+<h1 class="section-title">ACESSÓRIOS</h1>
+
+<div class="products">
+
+  <div class="product-card">
+    <img src="img/luva.webp.webp">
+    <h3>Luva Goleiro Poker Champion 8 Extended Weverton</h3>
+    <p>R$ 79,90</p>
+    <button class="add-to-fav" data-name="Luva Goleiro Poker Champion 8 Extended Weverton" data-price="79,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/raquete1.jpg">
+    <h3>Raquete de Beach Tennis Adidas BT 3.0</h3>
+    <p>R$ 199,90</p>
+    <button class="add-to-fav" data-name="Raquete de Beach Tennis Adidas BT 3.0" data-price="199,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/raquete.jpg.jpg">
+    <h3>Raquete de Tênis Pure Aereo</h3>
+    <p>R$ 199,99</p>
+    <button class="add-to-fav" data-name="Raquete de Tênis Pure Aereo" data-price="199,99">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/short.webp.webp">
+    <h3>Shorts de Corrida Addidas</h3>
+    <p>R$ 59,90</p>
+    <button class="add-to-fav" data-name="Shorts de Corrida Addidas" data-price="59,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/camisa.jpg.jpg">
+    <h3>Camisa Esportiva Academia</h3>
+    <p>R$ 149,90</p>
+    <button class="add-to-fav" data-name="Camisa Esportiva Academia" data-price="149,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/muaythay.webp.webp">
+    <h3>Caneleira muay thai</h3>
+    <p>R$ 59,90</p>
+    <button class="add-to-fav" data-name="Caneleira muay thai" data-price="59,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/basquete.jpg.jpg">
+    <h3>Bola De Basquete Wilson Nba Drv</h3>
+    <p>R$ 89,90</p>
+    <button class="add-to-fav" data-name="Bola De Basquete Wilson Nba Drv" data-price="89,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/bola.png.png">
+    <h3>Bola Campo Penalty</h3>
+    <p>R$ 49,90</p>
+    <button class="add-to-fav" data-name="Bola Campo Penalty" data-price="89,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/volei.webp.webp">
+    <h3>Bola Penalty Volei 6.0 Pro X</h3>
+    <p>R$ 59,90</p>
+    <button class="add-to-fav" data-name="Bola Penalty Volei 6.0 Pro X" data-price="59,90">Adicionar aos Favoritos</button>
+  </div>
+
+  <div class="product-card">
+    <img src="img/ping.jpg">
+    <h3>Speedo Combo Ball / 6 Bolas</h3>
+    <p>R$ 25,50</p>
+    <button class="add-to-fav" data-name="Speedo Combo Ball / 6 Bolas" data-price="25,50">Adicionar aos Favoritos</button>
+  </div>
+
+</div>
+
+
+<div id="favPopup">
+  <h2>Seus Favoritos</h2>
+  <div id="favItems"></div>
+  <hr>
+  <p><strong>Total:</strong> R$ <span id="favTotal">0,00</span></p>
+  <button onclick="closeFavoritos()" style="
+    width:100%; padding:12px; background:#fff; color:#000;
+    border:none; border-radius:8px; margin-top:15px;">Fechar</button>
+</div>
+
+<script>
+const FAV_KEY = "sportzone_fav_list";
+let fav = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
+
+function saveFav() {
+  localStorage.setItem(FAV_KEY, JSON.stringify(fav));
+}
+
+document.getElementById("favBtn").onclick = () => {
+  renderFavoritos();
+  document.getElementById("favPopup").style.display = "block";
+};
+
+function closeFavoritos() {
+  document.getElementById("favPopup").style.display = "none";
+}
+
+document.querySelectorAll(".add-to-fav").forEach(btn => {
+  btn.onclick = () => {
+    fav.push({
+      name: btn.dataset.name,
+      price: btn.dataset.price
+    });
+    saveFav();
+    updateFavCount();
+    alert("Adicionado aos favoritos!");
+  };
+});
+
+function updateFavCount() {
+  document.getElementById("fav-count").textContent = fav.length;
+}
+updateFavCount();
+
+function renderFavoritos() {
+  const area = document.getElementById("favItems");
+  area.innerHTML = "";
+
+  fav.forEach((item, i) => {
+    area.innerHTML += `
+      <div style="margin-bottom:10px;">
+        <strong>${item.name}</strong> — R$ ${item.price}
+        <button onclick="removeFav(${i})" style="
+          background:#ff4444; color:#fff;
+          border:none; padding:4px 8px; border-radius:5px;">X</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("favTotal").textContent =
+    fav.reduce((acc, p) => acc + parseFloat(p.price.replace(",", ".")), 0)
+       .toFixed(2).replace(".", ",");
+}
+
+function removeFav(i) {
+  fav.splice(i, 1);
+  saveFav();
+  renderFavoritos();
+  updateFavCount();
+}
+</script>
+<footer class="footer-sz">
+  <div class="footer-sz-container">
+
+    <div class="footer-sz-col">
+      <h3>Atendimento</h3>
+      <p> Horário de Atendimento</p>
+      <p>Seg à Sex — 08:00 às 20:00</p>
+      <p>Sáb — 08:00 às 16:00</p>
+      <p> WhatsApp: (67) 9989-3456</p>
+      <p>✉ sportzone@gmail.com</p>
+    </div>
+
+    <div class="footer-sz-col">
+      <h3>Ajuda</h3>
+ <a href="sobre.html" style="color:#fff; text-decoration:none;">Sobre Nós</a>
+      <a href="#">Políticas de Privacidade</a>
+      <a href="#">Políticas de Trocas</a>
+      <a href="#">Entrega e Prazos</a>
+
+      <h3 style="margin-top:18px;">Meus Pedidos</h3>
+      <a href="#">Acompanhe seus pedidos</a>
+      <a href="#">Editar cadastro</a>
+    </div>
+  </div>
+
+  <div class="footer-sz-bottom">
+    © 2025 SPORTZONE — Todos os direitos reservados.
+  </div>
+</footer>
+<script>
+
+document.getElementById("searchBar").addEventListener("input", function () {
+    let termo = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".product-card");
+
+    cards.forEach(card => {
+        let nome = card.querySelector("h3").textContent.toLowerCase();
+
+        if (nome.includes(termo)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
